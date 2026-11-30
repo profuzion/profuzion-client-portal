@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SidebarSettings } from "@/components/sidebar-settings";
 import { WorkspaceNav } from "@/components/workspace-nav";
 import { ArrowRight, BriefcaseBusiness, CircleHelp, Globe2, LayoutGrid, LogOut, Plus, Shield, Sparkles, Palette } from "lucide-react";
 import { publishedBrand } from "@/lib/brands";
@@ -64,13 +65,13 @@ export async function Shell({ user, children, title, overline, actions, clientSl
       </div>
       <div className="sidebar-bottom">
         <div className="side-hint"><Sparkles size={18}/><strong>Make the meaningful work visible.</strong><span>One place for every client journey.</span></div>
-        <div className="sidebar-person"><span className="avatar">{user.name.charAt(0).toUpperCase()}</span><span><strong>{user.name}</strong><small>{isAdmin ? "Agency administrator" : "Client access"}</small></span></div>
+        <div className="sidebar-person"><span className="avatar">{user.name.charAt(0).toUpperCase()}</span><span><strong>{user.name}</strong><small>{isAdmin ? "Agency administrator" : "Client access"}</small></span><SidebarSettings admin={isAdmin} /></div>
         <form action={logoutAction}><button type="submit" className="logout"><LogOut size={16}/> Sign out</button></form>
       </div>
     </aside>
     <div className="main-column">
       <header className="topbar"><span><Shield size={15}/> Private & secure workspace</span><span className="topbar-right">{isAdmin ? "ADMIN VIEW" : "CLIENT VIEW"} <span className="topbar-separator"/> <span className="avatar avatar-small">{user.name.charAt(0).toUpperCase()}</span></span></header>
-      <details className="mobile-menu"><summary>Workspace menu</summary><WorkspaceNav admin={isAdmin} slug={clientSlug}/><form action={logoutAction}><button className="btn btn-outline" type="submit">Sign out</button></form></details>
+      <details className="mobile-menu"><summary>Workspace menu</summary><WorkspaceNav admin={isAdmin} slug={clientSlug}/><SidebarSettings admin={isAdmin} inline /><form action={logoutAction}><button className="btn btn-outline" type="submit">Sign out</button></form></details>
       <main className="content" id="main-content"><div className="page-head"><div><p className="overline">{overline ?? "PROFUZION / WORKSPACE"}</p><h1>{title}</h1></div>{actions && <div className="page-actions">{actions}</div>}</div>{children}</main>
       <footer className="footer"><span>© {new Date().getFullYear()} Profuzion Studio</span><span><CircleHelp size={14}/> Built for better collaboration <ArrowRight size={14}/></span></footer>
     </div>

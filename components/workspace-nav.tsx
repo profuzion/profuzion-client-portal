@@ -6,7 +6,6 @@ import {
   Users,
   LifeBuoy,
   Palette,
-  Settings,
   Plus,
   BriefcaseBusiness,
 } from "lucide-react";
@@ -39,11 +38,9 @@ export function WorkspaceNav({
       ? [
           { href: "/admin/users", label: "People & access", Icon: Users },
           { href: "/admin/support", label: "Client support", Icon: LifeBuoy },
-          { href: "/admin/brand", label: "Profuzion brand", Icon: Palette },
           { href: "/admin/clients/new", label: "New workspace", Icon: Plus },
         ]
       : []),
-    { href: "/account", label: "Your account", Icon: Settings },
   ];
   return (
     <nav className="workspace-nav" aria-label="Workspace">
